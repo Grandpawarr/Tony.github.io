@@ -2,7 +2,7 @@
 
 盧威宇（Wei-Yu Lu）的中英文個人作品網站。面試官可以切換網站語言、開啟中英文履歷 PDF，或查看專案、學歷與經歷。
 
-[開啟網站](https://grandpawarr.github.io)
+[開啟網站](https://grandpawarr.github.io/Tony.github.io/)
 
 ## 網站內容
 
