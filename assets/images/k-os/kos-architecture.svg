@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="title"><title id="title">K_OS kernel subsystems</title>
+<style>text{font-family:Arial,sans-serif;fill:#10283f} .label{fill:#17618c;font-weight:bold} .small{fill:#4c6173}</style>
+<rect width="1000" height="500" rx="12" fill="#f4f8fb"/>
+<text x="30" y="45" font-size="24" class="label">K_OS / KERNEL SUBSYSTEMS</text>
+<rect x="25" y="85" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="43" y="125" font-size="22" class="label">Memory</text>
+<text x="43" y="165" font-size="19" class="">Bitmaps / recursive paging</text>
+<text x="43" y="200" font-size="19" class="small">Pages / arena allocation</text>
+<rect x="350" y="85" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="368" y="125" font-size="22" class="label">Interrupts &amp; syscall</text>
+<text x="368" y="165" font-size="19" class="">IDT / 8259A PIC</text>
+<text x="368" y="200" font-size="19" class="small">int 0x80 test handlers</text>
+<rect x="675" y="85" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="693" y="125" font-size="22" class="label">Scheduling</text>
+<text x="693" y="165" font-size="19" class="">PIT / Round Robin</text>
+<text x="693" y="200" font-size="19" class="small">Assembly context switch</text>
+<rect x="25" y="275" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="43" y="315" font-size="22" class="label">Synchronization</text>
+<text x="43" y="355" font-size="19" class="">xchg spinlock</text>
+<text x="43" y="390" font-size="19" class="small">Mutex / semaphore</text>
+<rect x="350" y="275" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="368" y="315" font-size="22" class="label">IDE storage</text>
+<text x="368" y="355" font-size="19" class="">ATA PIO / disk IRQ</text>
+<text x="368" y="390" font-size="19" class="small">Channel mutex + wait</text>
+<rect x="675" y="275" width="300" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="693" y="315" font-size="22" class="label">File-system foundations</text>
+<text x="693" y="355" font-size="19" class="">Format / mount / unmount</text>
+<text x="693" y="390" font-size="19" class="small">File APIs: in progress</text>
+</svg>

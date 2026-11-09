@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title"><title id="title">K_OS boot and initialization sequence</title>
+<style>text{font-family:Arial,sans-serif;fill:#10283f} .label{fill:#17618c;font-weight:bold} .small{fill:#4c6173}</style>
+<rect width="1000" height="360" rx="12" fill="#f4f8fb"/>
+<text x="30" y="45" font-size="24" class="label">K_OS / FROM BOOT TO KERNEL SERVICES</text>
+<rect x="25" y="95" width="170" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="37" y="126" font-size="18" class="label">01</text>
+<text x="37" y="161" font-size="21" class="">BIOS / MBR</text>
+<text x="37" y="198" font-size="16" class="small">ATA PIO read</text>
+<text x="37" y="226" font-size="16" class="small">Load the loader</text>
+<path d="M200 175h15l-5 -5m5 5l-5 5" fill="none" stroke="#17618c" stroke-width="2"/>
+<rect x="220" y="95" width="170" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="232" y="126" font-size="18" class="label">02</text>
+<text x="232" y="161" font-size="21" class="">Loader</text>
+<text x="232" y="198" font-size="16" class="small">GDT + A20</text>
+<text x="232" y="226" font-size="16" class="small">Protected mode</text>
+<path d="M395 175h15l-5 -5m5 5l-5 5" fill="none" stroke="#17618c" stroke-width="2"/>
+<rect x="415" y="95" width="170" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="427" y="126" font-size="18" class="label">03</text>
+<text x="427" y="161" font-size="21" class="">Paging / ELF</text>
+<text x="427" y="198" font-size="16" class="small">Higher-half map</text>
+<text x="427" y="226" font-size="16" class="small">Kernel: C0001000</text>
+<path d="M590 175h15l-5 -5m5 5l-5 5" fill="none" stroke="#17618c" stroke-width="2"/>
+<rect x="610" y="95" width="170" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="622" y="126" font-size="18" class="label">04</text>
+<text x="622" y="161" font-size="21" class="">Kernel init</text>
+<text x="622" y="198" font-size="16" class="small">Memory / IRQ</text>
+<text x="622" y="226" font-size="16" class="small">Timer / threads</text>
+<path d="M785 175h15l-5 -5m5 5l-5 5" fill="none" stroke="#17618c" stroke-width="2"/>
+<rect x="805" y="95" width="170" height="160" rx="8" fill="white" stroke="#b9d6e8"/>
+<text x="817" y="126" font-size="18" class="label">05</text>
+<text x="817" y="161" font-size="21" class="">Storage / tests</text>
+<text x="817" y="198" font-size="16" class="small">IDE + file system</text>
+<text x="817" y="226" font-size="16" class="small">test_all()</text>
+<text x="30" y="310" font-size="22" class="small">16-bit real mode → 32-bit protected mode → paged kernel execution</text>
+</svg>

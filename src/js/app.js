@@ -9,19 +9,21 @@ class Portfolio {
   sections() {
     const { profile, projects, experience, labels } = this.data;
     return [
-      [labels.about, profile.intro],
-      [labels.projects, new ProjectList(projects)],
-      [labels.experience, new Timeline(experience, labels)],
+      ["about", labels.about, profile.intro],
+      ["projects", labels.projects, new ProjectList(projects, labels, this.data.lang)],
+      ["experience", labels.experience, new Timeline(experience, labels)],
     ];
   }
 
   mount(root) {
+    root.classList.remove("project-page");
     document.documentElement.lang = this.data.lang;
     document.title = this.data.pageTitle;
     document.querySelector('meta[name="description"]').content = this.data.description;
     root.replaceChildren(
       new Hero(this.data.profile, this.data.labels, this.data.lang).render(),
-      ...this.sections().map(([title, content], i) => new Section(i + 1, title, content).render()),
+      ...this.sections().map(([id, title, content], i) => new Section(i + 1, id, title, content).render()),
+      new Footer(this.data.profile, this.data.labels).render(),
     );
   }
 }

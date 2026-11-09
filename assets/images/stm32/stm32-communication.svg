@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
+  <title id="title">STM32 and Arduino SPI communication</title>
+  <desc id="desc">A command is sent over SPI and answered with ACK or NACK.</desc>
+  <style>
+    svg { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    .box { fill: #fff; stroke: #b9d6e8; stroke-width: 1.5; }
+    .ink { fill: #10283f; }
+    .muted { fill: #526779; }
+    .accent { fill: #17618c; }
+    .line { fill: none; stroke: #17618c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    text { font-size: 14px; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; }
+    .name { font-size: 18px; font-weight: 700; }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #102538; stroke: #345870; }
+      .ink { fill: #e6f1f8; }
+      .muted { fill: #a9bdcd; }
+      .accent { fill: #98d5f5; }
+      .line { stroke: #98d5f5; }
+    }
+  </style>
+  <text x="24" y="31" class="accent eyebrow">STM32 / SPI EXCHANGE</text>
+  <rect class="box" x="24" y="68" width="156" height="214" rx="12"/>
+  <text x="42" y="106" class="ink name">STM32</text>
+  <text x="42" y="137" class="muted">F446RE</text>
+  <path class="line" d="M42 157h118" opacity=".4"/>
+  <text x="42" y="193" class="muted">GPIO / SPI</text>
+  <text x="42" y="222" class="muted">Polling</text>
+  <text x="42" y="248" class="muted">Interrupts</text>
+  <rect class="box" x="380" y="68" width="156" height="214" rx="12"/>
+  <text x="398" y="106" class="ink name">Arduino</text>
+  <text x="398" y="137" class="muted">Peer device</text>
+  <path class="line" d="M398 157h118" opacity=".4"/>
+  <text x="398" y="193" class="muted">SPI</text>
+  <text x="398" y="222" class="muted">Command</text>
+  <text x="398" y="248" class="muted">Response</text>
+  <text x="222" y="119" class="accent eyebrow">COMMAND</text>
+  <path class="line" d="M196 146h165m-9-8 9 8-9 8"/>
+  <text x="222" y="211" class="accent eyebrow">ACK / NACK</text>
+  <path class="line" d="M364 237H199m9-8-9 8 9 8"/>
+  <text x="206" y="296" class="muted">SPI communication</text>
+</svg>

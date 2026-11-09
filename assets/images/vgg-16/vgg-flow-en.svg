@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+<title id="title">VGG-16 two-layer data flow</title>
+<desc id="desc">Three RGB channels feed layer 1. Its 64 feature maps feed layer 2, which produces 64 output maps.</desc>
+<rect width="1000" height="360" rx="12" fill="#f4f8fb"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10" fill="#17618c"/></marker></defs>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#10283f">
+<text x="100" y="45" font-size="22" fill="#10283f">RGB input</text>
+<rect x="45" y="112" width="90" height="90" rx="3" fill="#c5e4f5" stroke="#17618c"/>
+<rect x="54" y="103" width="90" height="90" rx="3" fill="#91bad8" stroke="#17618c"/>
+<rect x="63" y="94" width="90" height="90" rx="3" fill="#568dbb" stroke="#17618c"/>
+<text x="100" y="245" font-size="25" fill="#10283f">3 channels</text>
+<text x="100" y="278" font-size="19" fill="#4c6173">224 × 224</text>
+<text x="500" y="45" font-size="22" fill="#10283f">Shared feature maps</text>
+<rect x="445" y="112" width="90" height="90" rx="3" fill="#c5e4f5" stroke="#17618c"/>
+<rect x="454" y="103" width="90" height="90" rx="3" fill="#91bad8" stroke="#17618c"/>
+<rect x="463" y="94" width="90" height="90" rx="3" fill="#568dbb" stroke="#17618c"/>
+<text x="500" y="245" font-size="25" fill="#10283f">64 channels</text>
+<text x="500" y="278" font-size="19" fill="#4c6173">224 × 224</text>
+<text x="900" y="45" font-size="22" fill="#10283f">Output feature maps</text>
+<rect x="845" y="112" width="90" height="90" rx="3" fill="#c5e4f5" stroke="#17618c"/>
+<rect x="854" y="103" width="90" height="90" rx="3" fill="#91bad8" stroke="#17618c"/>
+<rect x="863" y="94" width="90" height="90" rx="3" fill="#568dbb" stroke="#17618c"/>
+<text x="900" y="245" font-size="25" fill="#10283f">64 channels</text>
+<text x="900" y="278" font-size="19" fill="#4c6173">224 × 224</text>
+<rect x="222" y="86" width="156" height="130" rx="10" fill="#fff" stroke="#17618c"/>
+<text x="300" y="120" font-size="22" fill="#10283f">Layer 1</text>
+<text x="300" y="153" font-size="20" fill="#10283f">3 × 3 Conv</text>
+<text x="300" y="187" font-size="18" fill="#10283f">Bias + ReLU</text>
+<text x="300" y="245" font-size="25" fill="#10283f">3 → 64</text>
+<text x="300" y="278" font-size="19" fill="#4c6173">64 filters</text>
+<rect x="622" y="86" width="156" height="130" rx="10" fill="#fff" stroke="#17618c"/>
+<text x="700" y="120" font-size="22" fill="#10283f">Layer 2</text>
+<text x="700" y="153" font-size="20" fill="#10283f">3 × 3 Conv</text>
+<text x="700" y="187" font-size="18" fill="#10283f">Bias + ReLU</text>
+<text x="700" y="245" font-size="25" fill="#10283f">64 → 64</text>
+<text x="700" y="278" font-size="19" fill="#4c6173">64 filters</text>
+<path d="M160 150H212" fill="none" stroke="#17618c" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M388 150H430" fill="none" stroke="#17618c" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M565 150H612" fill="none" stroke="#17618c" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M788 150H830" fill="none" stroke="#17618c" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="500" y="330" font-size="23" fill="#17618c">Layer 1 output = Layer 2 input</text>
+</g></svg>
