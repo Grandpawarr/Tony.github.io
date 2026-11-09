@@ -21,8 +21,8 @@ const SITE = {
       intro: "就讀國立中山大學資訊工程學系碩士班，研究聲音事件偵測，探討擴散模型的生成式表徵在判別式任務上的應用。專注系統軟體與嵌入式開發，實作 x86 作業系統核心、STM32 韌體與通訊程式；曾晉級 IMBD 2025 全國決賽。",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261109-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261109-1" },
       ],
     },
 
@@ -265,8 +265,8 @@ const SITE = {
       intro: "I am a computer science master's student at National Sun Yat-sen University, researching sound event detection and generative representations from diffusion models for discriminative tasks. I build systems software and embedded programs, including an x86 kernel and STM32 firmware. I was a national finalist in IMBD 2025.",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261109-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261109-1" },
       ],
     },
     projects: [
