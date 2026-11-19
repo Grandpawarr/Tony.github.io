@@ -21,8 +21,8 @@ const SITE = {
       intro: "就讀國立中山大學資訊工程學系碩士班，研究聲音事件偵測，探討擴散模型的生成式表徵在判別式任務上的應用。專注系統軟體與嵌入式開發，實作 x86 作業系統核心、STM32 韌體與通訊程式；曾晉級 IMBD 2025 全國決賽。",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261109-1" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261109-1" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261119-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261119-1" },
       ],
     },
 
@@ -30,7 +30,7 @@ const SITE = {
     projects: [
       {
         "id": "k-os",
-        "summary": "以 C 與 x86 組合語言打造 32 位元教學核心，實作從開機、記憶體管理到多執行緒排程與磁碟存取的完整串接。目前已加入檔案系統的格式化與掛載，持續開發檔案讀寫功能。",
+        "summary": "以 C 與 x86 組合語言實作 32 位元小型作業系統 K_OS，串接開機、記憶體管理、執行緒排程與磁碟存取。目前已加入檔案系統的格式化、掛載與卸載，持續開發檔案讀寫 API。",
         "details": [
           {
             "title": "核心架構總覽",
@@ -63,7 +63,7 @@ const SITE = {
         ],
         "name": "K_OS",
         "subtitle": "32 位元 x86 小型作業系統核心",
-        "period": "2025–現在",
+        "period": "2025.12–現在",
         "langs": "C / x86 ASM",
         "description": "重點在於讓各模組協同運作：執行緒需要記憶體與排程，磁碟 I/O 則結合中斷與同步機制。",
         "tags": [
@@ -100,35 +100,35 @@ const SITE = {
       },
       {
         id: "stm32",
-        summary: "以暫存器操作開發 STM32 裸機韌體，實作周邊介面與 Arduino 通訊。",
+        summary: "以 C 直接操作 STM32F446RE 暫存器，實作周邊驅動，並以 SPI2 loopback 與序列埠輸出驗證資料收發。",
         details: [
-          { title: "暫存器與周邊介面", body: "依照資料手冊直接操作暫存器，實作 GPIO 與 SPI 周邊功能。" },
-          { title: "SPI 傳輸模式", body: "實作輪詢式與中斷式 SPI 通訊。" },
-          { title: "跨裝置通訊", body: "設計 STM32 與 Arduino 之間的 SPI 指令格式，包含 ACK/NACK 交握與狀態機。" },
+          { title: "暫存器與周邊初始化", body: "參照 STM32F446RE 參考手冊實作 GPIO、RCC、SPI 與 I²C 驅動，完成周邊時鐘與腳位初始化設定。" },
+          { title: "SPI2 資料收發", body: "以輪詢方式確認 SPI 傳輸狀態，進行資料傳送與接收；透過 loopback 接線將送出的資料接回接收端，逐筆比對內容。" },
+          { title: "測試結果與除錯", body: "透過 USART2 與 ST-LINK 虛擬序列埠輸出 PASS／FAIL 結果，檢查收發資料是否一致，作為功能驗證與除錯依據。" },
         ],
         name: "STM32F446RE",
-        subtitle: "裸機韌體與周邊介面",
-        period: "2026–現在",
+        subtitle: "裸機韌體與周邊驅動實作",
+        period: "2026.01–現在",
         langs: "C",
-        description: "依照資料手冊直接操作暫存器，實作 GPIO 與 SPI（輪詢與中斷式）；STM32 與 Arduino 之間的 SPI 通訊含指令格式、ACK/NACK 交握與狀態機。",
-        tags: ["GPIO", "SPI", "Interrupt", "GNU Arm", "ST-Link"],
+        description: "以 C 直接操作 STM32F446RE 暫存器，實作 GPIO、RCC、SPI 與 I²C 驅動。以 SPI2 輪詢式收發搭配 loopback 測試，比對送出與接收的資料，並透過 USART2／ST-LINK 虛擬序列埠輸出結果。",
+        tags: ["GPIO / RCC", "SPI / I²C", "Loopback", "USART2", "GNU Arm", "ST-LINK"],
         repo: "Grandpawarr/STM32",
-        diagram: "assets/images/stm32/stm32-communication.svg",
-        diagramAlt: "STM32 與 Arduino 通訊流程圖：透過 SPI 傳送指令並以 ACK 或 NACK 回應。",
+        diagram: "assets/images/stm32/stm32-communication.svg?v=20261119-1",
+        diagramAlt: "STM32F446RE 驗證流程：SPI2 傳送端接回接收端，比對資料，再透過 USART2、ST-LINK 虛擬序列埠顯示 PASS 或 FAIL。",
       },
       {
         id: "file-server",
-        summary: "支援多用戶端同時連線的檔案伺服器，提供檔案操作與存取權限管理。",
+        summary: "以 C、TCP Socket 與 pthread 實作多用戶端檔案伺服器，提供遠端文字檔案操作、權限檢查與基本讀寫衝突判斷。",
         details: [
-          { title: "連線與執行緒", body: "使用 C、TCP Socket 與 pthread 實作多用戶端檔案伺服器。" },
-          { title: "檔案與權限", body: "支援建立、讀取、覆寫、附加及權限修改；使用 owner、group、others 讀寫權限控管存取。" },
-          { title: "並行操作", body: "以 idle/read/write 狀態旗標管理檔案的並行操作。" },
+          { title: "連線與執行緒", body: "使用 TCP Socket 建立 Client–Server 通訊，以獨立 pthread 處理各用戶端連線與操作請求。" },
+          { title: "檔案指令與權限", body: "實作 create、read、write、changemode 指令，支援檔案建立、內容下載、覆寫、附加及權限變更。依 owner、group、others 讀寫權限檢查存取，並限制只有擁有者可以修改權限。" },
+          { title: "讀寫衝突判斷", body: "以 idle/read/write 狀態旗標追蹤檔案使用情況，判斷讀寫操作是否衝突。" },
         ],
         name: "多用戶端檔案伺服器",
         subtitle: "TCP Socket 與多執行緒",
-        period: "2024",
+        period: "2024.11–2024.12",
         langs: "C / TCP Socket / pthread",
-        description: "以 C、TCP Socket 與 pthread 實作多用戶端檔案伺服器，支援檔案建立、讀取、覆寫、附加及權限修改。採用 owner、group、others 讀寫權限模型控管檔案存取，並以 idle/read/write 狀態旗標管理並行操作。",
+        description: "以 C、TCP Socket 與 pthread 實作多用戶端檔案伺服器，支援遠端文字檔案操作。以 owner、group、others 讀寫權限檢查各項請求，並透過 idle/read/write 狀態旗標判斷基本讀寫衝突。",
         tags: ["TCP Socket", "pthread", "Permissions", "Concurrency"],
       },
       {
@@ -233,17 +233,17 @@ const SITE = {
     // 由新到舊排列
     experience: [
       {
-        when: "2025 ~ 2027",
+        when: "2024.09 – 2026.12",
         title: "國立中山大學 資訊工程學系",
-        detail: "碩士（預計 2027 年 11 月畢業）",
+        detail: "碩士（預計 2026 年 12 月畢業）",
         courses: ["計算機結構", "高等作業系統", "UNIX 系統程式設計", "深度學習", "資料庫系統", "硬體描述語言"],
         // 這段經歷期間的成果；沒有成果時可省略 highlights。
         highlights: [
           { id: "imbd-2025", when: "2025", title: "IMBD 智慧製造與大數據分析競賽", detail: "晉級全國決賽", overview: "參與 2025 IMBD 智慧製造與大數據分析競賽，晉級全國決賽。", topics: ["熱位移預測", "晶體生長斷線偵測", "少樣本學習情境下的 CNC 伺服系統分類"] },
         ],
       },
-      { when: "2019 – 2021", title: "玉山商業銀行", detail: "資料中心營運工程師" },
-      { when: "2015 – 2019", title: "世新大學 數位多媒體設計學系", detail: "學士" },
+      { when: "2019.08 – 2021.04", title: "玉山商業銀行", detail: "機房維運人員" },
+      { when: "2015.08 – 2019.06", title: "世新大學 數位多媒體設計學系", detail: "學士（遊戲設計組）" },
     ],
   },
   en: {
@@ -265,14 +265,14 @@ const SITE = {
       intro: "I am a computer science master's student at National Sun Yat-sen University, researching sound event detection and generative representations from diffusion models for discriminative tasks. I build systems software and embedded programs, including an x86 kernel and STM32 firmware. I was a national finalist in IMBD 2025.",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261109-1" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261109-1" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261119-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261119-1" },
       ],
     },
     projects: [
       {
         "id": "k-os",
-        "summary": "Built a 32-bit educational kernel in C and x86 assembly, connecting boot, memory management, thread scheduling, and disk access. File-system formatting and mounting are implemented; file read/write support is in development.",
+        "summary": "Implemented K_OS, a small 32-bit x86 operating system in C and assembly, connecting boot, memory management, thread scheduling, and disk access. File-system formatting, mounting, and unmounting are implemented; file read/write APIs are in development.",
         "details": [
           {
             "title": "Kernel architecture",
@@ -305,7 +305,7 @@ const SITE = {
         ],
         "name": "K_OS",
         "subtitle": "A small 32-bit x86 operating system kernel",
-        "period": "2025–Present",
+        "period": "2025.12–Present",
         "langs": "C / x86 ASM",
         "description": "The focus is on making subsystems work together: threads rely on memory and scheduling, while disk I/O combines interrupts with synchronization.",
         "tags": [
@@ -342,35 +342,35 @@ const SITE = {
       },
       {
         id: "stm32",
-        summary: "Bare-metal STM32 firmware using direct register access, with peripheral interfaces and Arduino communication.",
+        summary: "Implemented register-level STM32F446RE peripheral drivers in C, using SPI2 loopback and serial output to verify data transfers.",
         details: [
-          { title: "Registers and peripherals", body: "Implemented GPIO and SPI through direct register access using the hardware reference documentation." },
-          { title: "SPI transfer modes", body: "Implemented both polling-based and interrupt-driven SPI communication." },
-          { title: "Device communication", body: "Built an SPI command format between an STM32 and an Arduino, including ACK/NACK handshaking and a state machine." },
+          { title: "Registers and peripheral initialization", body: "Implemented GPIO, RCC, SPI, and I²C drivers from the STM32F446RE reference manual, including peripheral clocks and pin initialization." },
+          { title: "SPI2 data transfers", body: "Polled SPI status to transmit and receive data. A loopback connection routes transmitted data back to the receiver for comparison." },
+          { title: "Test output and debugging", body: "Reported PASS/FAIL results over USART2 through the ST-LINK virtual COM port to check data integrity and support debugging." },
         ],
         name: "STM32F446RE",
-        subtitle: "Bare-metal firmware and peripheral interfaces",
-        period: "2026–Present",
+        subtitle: "Bare-metal firmware and peripheral drivers",
+        period: "2026.01–Present",
         langs: "C",
-        description: "Implemented GPIO and SPI through direct register access, using both polling and interrupts. Built SPI communication between an STM32 and an Arduino with a command format, ACK/NACK handshaking, and a state machine.",
-        tags: ["GPIO", "SPI", "Interrupt", "GNU Arm", "ST-Link"],
+        description: "Implemented GPIO, RCC, SPI, and I²C drivers in C through direct register access. Used polling-based SPI2 transfers and loopback tests to compare transmitted and received data, reporting results over USART2 through the ST-LINK virtual COM port.",
+        tags: ["GPIO / RCC", "SPI / I²C", "Loopback", "USART2", "GNU Arm", "ST-LINK"],
         repo: "Grandpawarr/STM32",
-        diagram: "assets/images/stm32/stm32-communication.svg",
-        diagramAlt: "STM32 and Arduino communication diagram: SPI carries a command followed by an ACK or NACK response.",
+        diagram: "assets/images/stm32/stm32-communication.svg?v=20261119-1",
+        diagramAlt: "STM32F446RE validation: SPI2 transmit loops back to receive, data is compared, and USART2 sends PASS/FAIL results through the ST-LINK virtual COM port.",
       },
       {
         id: "file-server",
-        summary: "A multi-client file server providing file operations, access permissions, and concurrent request handling.",
+        summary: "A multi-client file server in C using TCP sockets and pthreads, with remote text-file operations, permission checks, and basic read/write conflict detection.",
         details: [
-          { title: "Connections and threads", body: "Built the server in C using TCP sockets and pthreads to support multiple clients." },
-          { title: "Files and permissions", body: "Supported file creation, reading, overwriting, appending, and permission changes with owner/group/others read-write permissions." },
-          { title: "Concurrent operations", body: "Used idle/read/write state flags to manage concurrent file operations." },
+          { title: "Connections and threads", body: "Used TCP sockets for client-server communication, with a separate pthread handling each client connection and its requests." },
+          { title: "File commands and permissions", body: "Implemented create, read, write, and changemode commands for file creation, content downloads, overwriting, appending, and permission changes. Checked owner/group/others read-write permissions and restricted permission changes to the file owner." },
+          { title: "Read/write conflict detection", body: "Used idle/read/write state flags to track file usage and detect conflicting operations." },
         ],
         name: "Multi-client File Server",
         subtitle: "TCP sockets and multithreading",
-        period: "2024",
+        period: "2024.11–2024.12",
         langs: "C / TCP Socket / pthread",
-        description: "Built a multi-client file server in C with TCP sockets and pthreads, supporting file creation, reading, overwriting, appending, and permission changes. Used owner/group/others read-write permissions to control access and idle/read/write state flags to manage concurrent operations.",
+        description: "Implemented a multi-client text-file server in C using TCP sockets and pthreads. Checked owner/group/others read-write permissions for requests and used idle/read/write state flags for basic conflict detection.",
         tags: ["TCP Socket", "pthread", "Permissions", "Concurrency"],
       },
       {
@@ -473,16 +473,16 @@ const SITE = {
     ],
     experience: [
       {
-        when: "2025 ~ 2027",
+        when: "2024.09 – 2026.12",
         title: "National Sun Yat-sen University",
-        detail: "M.S. in Computer Science and Engineering · Expected November 2027",
+        detail: "M.S. in Computer Science and Engineering · Expected December 2026",
         courses: ["Computer Architecture", "Advanced Operating Systems", "UNIX System Programming", "Deep Learning", "Database Systems", "Hardware Description Languages"],
         highlights: [
           { id: "imbd-2025", when: "2025", title: "IMBD Intelligent Manufacturing & Big Data Analytics Competition", detail: "National finalist", overview: "Participated in the 2025 IMBD Intelligent Manufacturing & Big Data Analytics Competition and advanced to the national finals.", topics: ["Thermal displacement prediction", "Disconnection detection during crystal growth", "CNC servo system classification with few-shot learning"] },
         ],
       },
-      { when: "2019 – 2021", title: "E.SUN Bank", detail: "Data Center Operations Engineer" },
-      { when: "2015 – 2019", title: "Shih Hsin University", detail: "Bachelor's degree in Digital Multimedia Design" },
+      { when: "2019.08 – 2021.04", title: "E.SUN Bank", detail: "Data Center Operations Staff" },
+      { when: "2015.08 – 2019.06", title: "Shih Hsin University", detail: "Bachelor's degree in Digital Multimedia Design · Game Design Track" },
     ],
   },
 };

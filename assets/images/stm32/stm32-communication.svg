@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" role="img" aria-labelledby="title desc">
-  <title id="title">STM32 and Arduino SPI communication</title>
-  <desc id="desc">A command is sent over SPI and answered with ACK or NACK.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F446RE SPI2 loopback verification</title>
+  <desc id="desc">SPI2 transmit loops back to receive. The firmware compares the data and reports PASS or FAIL over USART2 through the ST-LINK virtual COM port.</desc>
   <style>
     svg { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
     .box { fill: #fff; stroke: #b9d6e8; stroke-width: 1.5; }
@@ -19,24 +19,23 @@
       .line { stroke: #98d5f5; }
     }
   </style>
-  <text x="24" y="31" class="accent eyebrow">STM32 / SPI EXCHANGE</text>
-  <rect class="box" x="24" y="68" width="156" height="214" rx="12"/>
-  <text x="42" y="106" class="ink name">STM32</text>
-  <text x="42" y="137" class="muted">F446RE</text>
-  <path class="line" d="M42 157h118" opacity=".4"/>
-  <text x="42" y="193" class="muted">GPIO / SPI</text>
-  <text x="42" y="222" class="muted">Polling</text>
-  <text x="42" y="248" class="muted">Interrupts</text>
-  <rect class="box" x="380" y="68" width="156" height="214" rx="12"/>
-  <text x="398" y="106" class="ink name">Arduino</text>
-  <text x="398" y="137" class="muted">Peer device</text>
-  <path class="line" d="M398 157h118" opacity=".4"/>
-  <text x="398" y="193" class="muted">SPI</text>
-  <text x="398" y="222" class="muted">Command</text>
-  <text x="398" y="248" class="muted">Response</text>
-  <text x="222" y="119" class="accent eyebrow">COMMAND</text>
-  <path class="line" d="M196 146h165m-9-8 9 8-9 8"/>
-  <text x="222" y="211" class="accent eyebrow">ACK / NACK</text>
-  <path class="line" d="M364 237H199m9-8-9 8 9 8"/>
-  <text x="206" y="296" class="muted">SPI communication</text>
+  <text x="24" y="31" class="accent eyebrow">SPI2 LOOPBACK / DATA VERIFICATION</text>
+  <rect class="box" x="24" y="60" width="264" height="216" rx="12"/>
+  <text x="44" y="94" class="ink name">STM32F446RE</text>
+  <text x="44" y="121" class="muted">Register access / polling</text>
+  <text x="44" y="157" class="ink">SPI2 TX (MOSI)</text>
+  <text x="44" y="207" class="ink">SPI2 RX (MISO)</text>
+  <path class="line" d="M174 152h80v50h-80m8-7-8 7 8 7"/>
+  <text x="44" y="253" class="accent">Compare TX and RX data</text>
+  <text x="308" y="155" class="accent eyebrow">USART2</text>
+  <path class="line" d="M302 180h100m-9-8 9 8-9 8"/>
+  <text x="308" y="207" class="muted">ST-LINK</text>
+  <text x="308" y="229" class="muted">Virtual COM</text>
+  <rect class="box" x="420" y="60" width="196" height="216" rx="12"/>
+  <text x="440" y="94" class="ink name">Serial terminal</text>
+  <text x="440" y="139" class="muted">Test result</text>
+  <text x="440" y="182" class="accent name">PASS / FAIL</text>
+  <text x="440" y="224" class="muted">Validation</text>
+  <text x="440" y="248" class="muted">and debugging</text>
+  <text x="24" y="306" class="muted">Physical loopback connects SPI2 transmit to receive.</text>
 </svg>
