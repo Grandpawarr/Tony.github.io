@@ -17,12 +17,11 @@ const SITE = {
       handle: "grandpawarr",                      // 開頭提示字元 ~/grandpawarr $ whoami
       name: "盧威宇",
       alternateName: "Wei-Yu Lu",
-      tagline: "專注系統軟體，從作業系統核心到通訊程式實作。",
-      intro: "就讀國立中山大學資訊工程學系碩士班，研究聲音事件偵測，探討擴散模型的生成式表徵在判別式任務上的應用。專注系統軟體與嵌入式開發，實作 x86 作業系統核心、STM32 韌體與通訊程式；曾晉級 IMBD 2025 全國決賽。",
+      intro: "目前就讀國立中山大學資訊工程學系碩士班，於多媒體資訊科技實驗室研究聲音事件偵測（SED），探討擴散模型的生成式表徵於判別式任務中的應用。研究之外，對計算機架構、底層系統軟體及軟硬體整合具有興趣，並透過相關課程與自主學習累積實作經驗。",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261119-2" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261119-2" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261214-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261214-1" },
       ],
     },
 
@@ -113,7 +112,7 @@ const SITE = {
         description: "以 C 直接操作 STM32F446RE 暫存器，實作 GPIO、RCC、SPI 與 I²C 驅動。以 SPI2 輪詢式收發搭配 loopback 測試，比對送出與接收的資料，並透過 USART2／ST-LINK 虛擬序列埠輸出結果。",
         tags: ["GPIO / RCC", "SPI / I²C", "Loopback", "USART2", "GNU Arm", "ST-LINK"],
         repo: "Grandpawarr/STM32",
-        diagram: "assets/images/stm32/stm32-communication.svg?v=20261119-2",
+        diagram: "assets/images/stm32/stm32-communication.svg?v=20261214-1",
         diagramAlt: "STM32F446RE 驗證流程：SPI2 傳送端接回接收端，比對資料，再透過 USART2、ST-LINK 虛擬序列埠顯示 PASS 或 FAIL。",
       },
       {
@@ -261,12 +260,11 @@ const SITE = {
       handle: "grandpawarr",
       name: "Wei-Yu Lu",
       alternateName: "盧威宇",
-      tagline: "Systems software, from a small operating system kernel to embedded communication.",
-      intro: "I am a computer science master's student at National Sun Yat-sen University, researching sound event detection and generative representations from diffusion models for discriminative tasks. I build systems software and embedded programs, including an x86 kernel and STM32 firmware. I was a national finalist in IMBD 2025.",
+      intro: "I am pursuing a master's degree in computer science at National Sun Yat-sen University. At the Multimedia Information Technology Lab, I research sound event detection (SED), exploring how generative representations from diffusion models can be used for discriminative tasks. Beyond my research, I am interested in computer architecture, low-level systems software, and hardware–software integration. I have gained hands-on experience in these areas through coursework and independent study.",
       email: "twtnssh@gmail.com",
       resumes: [
-        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261119-2" },
-        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261119-2" },
+        { label: "中文履歷 PDF", file: "pdf/resume_zh.pdf?v=20261214-1" },
+        { label: "English Resume PDF", file: "pdf/resume_en.pdf?v=20261214-1" },
       ],
     },
     projects: [
@@ -355,7 +353,7 @@ const SITE = {
         description: "Implemented GPIO, RCC, SPI, and I²C drivers in C through direct register access. Used polling-based SPI2 transfers and loopback tests to compare transmitted and received data, reporting results over USART2 through the ST-LINK virtual COM port.",
         tags: ["GPIO / RCC", "SPI / I²C", "Loopback", "USART2", "GNU Arm", "ST-LINK"],
         repo: "Grandpawarr/STM32",
-        diagram: "assets/images/stm32/stm32-communication.svg?v=20261119-2",
+        diagram: "assets/images/stm32/stm32-communication.svg?v=20261214-1",
         diagramAlt: "STM32F446RE validation: SPI2 transmit loops back to receive, data is compared, and USART2 sends PASS/FAIL results through the ST-LINK virtual COM port.",
       },
       {

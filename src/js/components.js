@@ -38,7 +38,6 @@ class Hero extends Component {
           this.el("p", { class: "prompt" }, `~/${p.handle} `, this.el("b", {}, "$"), " whoami"),
           this.el("h1", {}, p.name),
           this.el("p", { class: "alternate-name", lang: this.lang === "en" ? "zh-Hant" : "en" }, p.alternateName),
-          this.el("p", { class: "tagline" }, p.tagline),
           this.el("a", { class: "contact", href: `mailto:${p.email}` }, p.email),
         ),
         this.el("nav", { class: "language-switch", "aria-label": labels.language },
